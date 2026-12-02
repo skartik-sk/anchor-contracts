@@ -1,0 +1,642 @@
+{
+  "nodes": [
+    {
+      "id": "program-1",
+      "type": "program",
+      "position": {
+        "x": -120,
+        "y": 0
+      },
+      "data": {
+        "name": "calculator",
+        "version": "0.1.0"
+      },
+      "measured": {
+        "width": 200,
+        "height": 85
+      }
+    },
+    {
+      "id": "state-2",
+      "type": "state",
+      "position": {
+        "x": -90,
+        "y": 460
+      },
+      "data": {
+        "name": "Data",
+        "fields": [
+          {
+            "name": "num",
+            "type": "u32"
+          }
+        ],
+        "isZeroCopy": false
+      },
+      "measured": {
+        "width": 200,
+        "height": 86
+      }
+    },
+    {
+      "id": "ix-3",
+      "type": "instruction",
+      "position": {
+        "x": -600,
+        "y": 160
+      },
+      "data": {
+        "name": "init",
+        "instructionData": [
+          {
+            "name": "initval",
+            "type": "u32"
+          }
+        ],
+        "accessControl": "none"
+      },
+      "measured": {
+        "width": 200,
+        "height": 85
+      }
+    },
+    {
+      "id": "acc-5",
+      "type": "account",
+      "position": {
+        "x": -860,
+        "y": 460
+      },
+      "data": {
+        "name": "account",
+        "accountType": "account",
+        "stateType": "Data",
+        "isMut": false,
+        "isSigner": false,
+        "isInit": true,
+        "isClose": false
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      }
+    },
+    {
+      "id": "acc-8",
+      "type": "account",
+      "position": {
+        "x": -600,
+        "y": 460
+      },
+      "data": {
+        "name": "system_program",
+        "accountType": "system-program",
+        "isMut": false,
+        "isSigner": false,
+        "isInit": false,
+        "isClose": false
+      },
+      "measured": {
+        "width": 200,
+        "height": 88
+      }
+    },
+    {
+      "id": "acc-10",
+      "type": "account",
+      "position": {
+        "x": -340,
+        "y": 460
+      },
+      "data": {
+        "name": "signer",
+        "accountType": "signer",
+        "isMut": true,
+        "isSigner": true,
+        "isInit": false,
+        "isClose": false
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      }
+    },
+    {
+      "id": "logic-12",
+      "type": "logic",
+      "position": {
+        "x": -500,
+        "y": 320
+      },
+      "data": {
+        "logicType": "set-field",
+        "setAccount": "account",
+        "setField": "num",
+        "setValue": "initval"
+      },
+      "measured": {
+        "width": 200,
+        "height": 105
+      }
+    },
+    {
+      "id": "ix-14",
+      "type": "instruction",
+      "position": {
+        "x": -300,
+        "y": 160
+      },
+      "data": {
+        "name": "add",
+        "instructionData": [
+          {
+            "name": "number",
+            "type": "u32"
+          }
+        ],
+        "accessControl": "none"
+      },
+      "measured": {
+        "width": 200,
+        "height": 85
+      }
+    },
+    {
+      "id": "acc-16",
+      "type": "account",
+      "position": {
+        "x": -430,
+        "y": 460
+      },
+      "data": {
+        "name": "account",
+        "accountType": "account",
+        "stateType": "Data",
+        "isMut": true,
+        "isSigner": false,
+        "isInit": false,
+        "isClose": false
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      }
+    },
+    {
+      "id": "acc-19",
+      "type": "account",
+      "position": {
+        "x": -170,
+        "y": 460
+      },
+      "data": {
+        "name": "signer",
+        "accountType": "signer",
+        "isMut": true,
+        "isSigner": true,
+        "isInit": false,
+        "isClose": false
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      }
+    },
+    {
+      "id": "logic-21",
+      "type": "logic",
+      "position": {
+        "x": -200,
+        "y": 320
+      },
+      "data": {
+        "logicType": "math",
+        "mathOperation": "add",
+        "mathLeft": "data.num",
+        "mathRight": "number",
+        "mathResult": "data.num",
+        "mathChecked": false
+      },
+      "measured": {
+        "width": 200,
+        "height": 85
+      },
+      "selected": true
+    },
+    {
+      "id": "ix-23",
+      "type": "instruction",
+      "position": {
+        "x": 0,
+        "y": 160
+      },
+      "data": {
+        "name": "double",
+        "instructionData": [],
+        "accessControl": "none"
+      },
+      "measured": {
+        "width": 200,
+        "height": 66
+      }
+    },
+    {
+      "id": "acc-25",
+      "type": "account",
+      "position": {
+        "x": -130,
+        "y": 460
+      },
+      "data": {
+        "name": "account",
+        "accountType": "account",
+        "stateType": "Data",
+        "isMut": true,
+        "isSigner": false,
+        "isInit": false,
+        "isClose": false
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      }
+    },
+    {
+      "id": "acc-28",
+      "type": "account",
+      "position": {
+        "x": 130,
+        "y": 460
+      },
+      "data": {
+        "name": "signer",
+        "accountType": "signer",
+        "isMut": true,
+        "isSigner": true,
+        "isInit": false,
+        "isClose": false
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      }
+    },
+    {
+      "id": "logic-30",
+      "type": "logic",
+      "position": {
+        "x": 100,
+        "y": 320
+      },
+      "data": {
+        "logicType": "math",
+        "mathOperation": "mul",
+        "mathLeft": "data.num",
+        "mathRight": "2",
+        "mathResult": "data.num",
+        "mathChecked": false
+      },
+      "measured": {
+        "width": 200,
+        "height": 85
+      }
+    },
+    {
+      "id": "ix-32",
+      "type": "instruction",
+      "position": {
+        "x": 300,
+        "y": 160
+      },
+      "data": {
+        "name": "subtract",
+        "instructionData": [
+          {
+            "name": "number",
+            "type": "u32"
+          }
+        ],
+        "accessControl": "none"
+      },
+      "measured": {
+        "width": 200,
+        "height": 85
+      }
+    },
+    {
+      "id": "acc-34",
+      "type": "account",
+      "position": {
+        "x": 170,
+        "y": 460
+      },
+      "data": {
+        "name": "account",
+        "accountType": "account",
+        "stateType": "Data",
+        "isMut": true,
+        "isSigner": false,
+        "isInit": false,
+        "isClose": false
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      }
+    },
+    {
+      "id": "acc-37",
+      "type": "account",
+      "position": {
+        "x": 430,
+        "y": 460
+      },
+      "data": {
+        "name": "signer",
+        "accountType": "signer",
+        "isMut": true,
+        "isSigner": true,
+        "isInit": false,
+        "isClose": false
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      }
+    },
+    {
+      "id": "logic-39",
+      "type": "logic",
+      "position": {
+        "x": 400,
+        "y": 320
+      },
+      "data": {
+        "logicType": "math",
+        "mathOperation": "sub",
+        "mathLeft": "data.num",
+        "mathRight": "number",
+        "mathResult": "data.num",
+        "mathChecked": false
+      },
+      "measured": {
+        "width": 200,
+        "height": 85
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-4",
+      "source": "program-1",
+      "target": "ix-3",
+      "sourceHandle": "instruction-out",
+      "targetHandle": "instruction-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-6",
+      "source": "ix-3",
+      "target": "acc-5",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-7",
+      "source": "state-2",
+      "target": "acc-5",
+      "sourceHandle": "data-out",
+      "targetHandle": "data-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-9",
+      "source": "ix-3",
+      "target": "acc-8",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-11",
+      "source": "ix-3",
+      "target": "acc-10",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-13",
+      "source": "ix-3",
+      "target": "logic-12",
+      "sourceHandle": "logic-out",
+      "targetHandle": "logic-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-15",
+      "source": "program-1",
+      "target": "ix-14",
+      "sourceHandle": "instruction-out",
+      "targetHandle": "instruction-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-17",
+      "source": "ix-14",
+      "target": "acc-16",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-18",
+      "source": "state-2",
+      "target": "acc-16",
+      "sourceHandle": "data-out",
+      "targetHandle": "data-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-20",
+      "source": "ix-14",
+      "target": "acc-19",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-22",
+      "source": "ix-14",
+      "target": "logic-21",
+      "sourceHandle": "logic-out",
+      "targetHandle": "logic-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-24",
+      "source": "program-1",
+      "target": "ix-23",
+      "sourceHandle": "instruction-out",
+      "targetHandle": "instruction-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-26",
+      "source": "ix-23",
+      "target": "acc-25",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-27",
+      "source": "state-2",
+      "target": "acc-25",
+      "sourceHandle": "data-out",
+      "targetHandle": "data-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-29",
+      "source": "ix-23",
+      "target": "acc-28",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-31",
+      "source": "ix-23",
+      "target": "logic-30",
+      "sourceHandle": "logic-out",
+      "targetHandle": "logic-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-33",
+      "source": "program-1",
+      "target": "ix-32",
+      "sourceHandle": "instruction-out",
+      "targetHandle": "instruction-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-35",
+      "source": "ix-32",
+      "target": "acc-34",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-36",
+      "source": "state-2",
+      "target": "acc-34",
+      "sourceHandle": "data-out",
+      "targetHandle": "data-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-38",
+      "source": "ix-32",
+      "target": "acc-37",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    },
+    {
+      "id": "e-40",
+      "source": "ix-32",
+      "target": "logic-39",
+      "sourceHandle": "logic-out",
+      "targetHandle": "logic-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      }
+    }
+  ]
+}

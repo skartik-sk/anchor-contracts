@@ -1,0 +1,1201 @@
+{
+  "nodes": [
+    {
+      "id": "program-1",
+      "type": "program",
+      "position": {
+        "x": -1072,
+        "y": -80
+      },
+      "data": {
+        "name": "vault",
+        "version": "0.1.0"
+      },
+      "measured": {
+        "width": 200,
+        "height": 85
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "state-2",
+      "type": "state",
+      "position": {
+        "x": -720,
+        "y": -112
+      },
+      "data": {
+        "name": "VaultState",
+        "fields": [
+          {
+            "name": "vault_bump",
+            "type": "u8"
+          },
+          {
+            "name": "state_bump",
+            "type": "u8"
+          }
+        ],
+        "isZeroCopy": false
+      },
+      "measured": {
+        "width": 200,
+        "height": 101
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "ix-3",
+      "type": "instruction",
+      "position": {
+        "x": -512,
+        "y": -192
+      },
+      "data": {
+        "name": "init",
+        "instructionData": [],
+        "accessControl": "none"
+      },
+      "measured": {
+        "width": 200,
+        "height": 66
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "acc-5",
+      "type": "account",
+      "position": {
+        "x": -48,
+        "y": -256
+      },
+      "data": {
+        "name": "signer",
+        "accountType": "signer",
+        "isMut": true,
+        "isSigner": true,
+        "isInit": false,
+        "isClose": false,
+        "isExecutable": false,
+        "constraints": [
+          {
+            "type": "mut"
+          }
+        ]
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "acc-7",
+      "type": "account",
+      "position": {
+        "x": -990,
+        "y": 180
+      },
+      "data": {
+        "name": "vault_state",
+        "accountType": "account",
+        "stateType": "VaultState",
+        "isMut": false,
+        "isSigner": false,
+        "isInit": true,
+        "isClose": false,
+        "isExecutable": false,
+        "seeds": [
+          {
+            "type": "instruction-arg",
+            "value": "b\"state\""
+          },
+          {
+            "type": "account-field",
+            "value": "signer.key().as_ref()"
+          }
+        ],
+        "constraints": [
+          {
+            "type": "init",
+            "payer": "",
+            "space": "auto"
+          },
+          {
+            "type": "init",
+            "payer": "signer",
+            "space": "auto"
+          },
+          {
+            "type": "init",
+            "payer": "",
+            "space": "auto"
+          },
+          {
+            "type": "seeds",
+            "seeds": [
+              {
+                "type": "instruction-arg",
+                "value": "b\"state\""
+              },
+              {
+                "type": "account-field",
+                "value": "signer.key().as_ref()"
+              }
+            ]
+          },
+          {
+            "type": "seeds",
+            "seeds": [],
+            "bump": ""
+          }
+        ]
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "acc-10",
+      "type": "account",
+      "position": {
+        "x": -710,
+        "y": 180
+      },
+      "data": {
+        "name": "vault",
+        "accountType": "system-account",
+        "isMut": true,
+        "isSigner": false,
+        "isInit": false,
+        "isClose": false,
+        "isExecutable": false,
+        "seeds": [
+          {
+            "type": "instruction-arg",
+            "value": "b\"vault\""
+          },
+          {
+            "type": "account-field",
+            "value": "vault_state.key().as_ref()"
+          }
+        ],
+        "constraints": [
+          {
+            "type": "mut"
+          },
+          {
+            "type": "seeds",
+            "seeds": [
+              {
+                "type": "instruction-arg",
+                "value": "b\"vault\""
+              },
+              {
+                "type": "account-field",
+                "value": "vault_state.key().as_ref()"
+              }
+            ]
+          },
+          {
+            "type": "seeds",
+            "seeds": [],
+            "bump": ""
+          }
+        ]
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "utility-12",
+      "type": "account",
+      "position": {
+        "x": -430,
+        "y": 180
+      },
+      "data": {
+        "name": "system_program",
+        "accountType": "utility",
+        "isUtility": true
+      },
+      "measured": {
+        "width": 200,
+        "height": 88
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "logic-14",
+      "type": "logic",
+      "position": {
+        "x": -150,
+        "y": 180
+      },
+      "data": {
+        "logicType": "set-field",
+        "setAccount": "vault_state",
+        "setField": "vault_bump",
+        "setValue": "bumps.vault"
+      },
+      "measured": {
+        "width": 200,
+        "height": 105
+      },
+      "selected": true,
+      "dragging": false
+    },
+    {
+      "id": "logic-16",
+      "type": "logic",
+      "position": {
+        "x": -990,
+        "y": 360
+      },
+      "data": {
+        "logicType": "set-field",
+        "setAccount": "vault_state",
+        "setField": "state_bump",
+        "setValue": "bumps.vault_state"
+      },
+      "measured": {
+        "width": 200,
+        "height": 105
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "ix-18",
+      "type": "instruction",
+      "position": {
+        "x": -710,
+        "y": 360
+      },
+      "data": {
+        "name": "deposit",
+        "instructionData": [
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ],
+        "accessControl": "none"
+      },
+      "measured": {
+        "width": 200,
+        "height": 85
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "acc-20",
+      "type": "account",
+      "position": {
+        "x": -430,
+        "y": 360
+      },
+      "data": {
+        "name": "signer",
+        "accountType": "signer",
+        "isMut": true,
+        "isSigner": true,
+        "isInit": false,
+        "isClose": false,
+        "isExecutable": false,
+        "constraints": [
+          {
+            "type": "mut"
+          }
+        ]
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "acc-22",
+      "type": "account",
+      "position": {
+        "x": -150,
+        "y": 360
+      },
+      "data": {
+        "name": "vault_state",
+        "accountType": "account",
+        "stateType": "VaultState",
+        "isMut": false,
+        "isSigner": false,
+        "isInit": false,
+        "isClose": false,
+        "isExecutable": false,
+        "seeds": [
+          {
+            "type": "instruction-arg",
+            "value": "b\"state\""
+          },
+          {
+            "type": "account-field",
+            "value": "signer.key().as_ref()"
+          }
+        ],
+        "constraints": [
+          {
+            "type": "seeds",
+            "seeds": [
+              {
+                "type": "instruction-arg",
+                "value": "b\"state\""
+              },
+              {
+                "type": "account-field",
+                "value": "signer.key().as_ref()"
+              }
+            ]
+          },
+          {
+            "type": "seeds",
+            "seeds": [],
+            "bump": ""
+          }
+        ]
+      },
+      "measured": {
+        "width": 200,
+        "height": 88
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "acc-25",
+      "type": "account",
+      "position": {
+        "x": -990,
+        "y": 540
+      },
+      "data": {
+        "name": "vault",
+        "accountType": "system-account",
+        "isMut": true,
+        "isSigner": false,
+        "isInit": false,
+        "isClose": false,
+        "isExecutable": false,
+        "seeds": [
+          {
+            "type": "instruction-arg",
+            "value": "b\"vault\""
+          },
+          {
+            "type": "account-field",
+            "value": "vault_state.key().as_ref()"
+          }
+        ],
+        "constraints": [
+          {
+            "type": "mut"
+          },
+          {
+            "type": "seeds",
+            "seeds": [
+              {
+                "type": "instruction-arg",
+                "value": "b\"vault\""
+              },
+              {
+                "type": "account-field",
+                "value": "vault_state.key().as_ref()"
+              }
+            ]
+          },
+          {
+            "type": "seeds",
+            "seeds": [],
+            "bump": ""
+          }
+        ]
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "logic-28",
+      "type": "logic",
+      "position": {
+        "x": -710,
+        "y": 540
+      },
+      "data": {
+        "logicType": "transfer-sol",
+        "transferFrom": "signer",
+        "transferTo": "vault",
+        "transferAmount": "amount"
+      },
+      "measured": {
+        "width": 200,
+        "height": 125
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "ix-30",
+      "type": "instruction",
+      "position": {
+        "x": -430,
+        "y": 540
+      },
+      "data": {
+        "name": "withdraw",
+        "instructionData": [
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ],
+        "accessControl": "none"
+      },
+      "measured": {
+        "width": 200,
+        "height": 85
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "acc-32",
+      "type": "account",
+      "position": {
+        "x": -150,
+        "y": 540
+      },
+      "data": {
+        "name": "signer",
+        "accountType": "signer",
+        "isMut": true,
+        "isSigner": true,
+        "isInit": false,
+        "isClose": false,
+        "isExecutable": false,
+        "constraints": [
+          {
+            "type": "mut"
+          }
+        ]
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "acc-34",
+      "type": "account",
+      "position": {
+        "x": -990,
+        "y": 720
+      },
+      "data": {
+        "name": "vault_state",
+        "accountType": "account",
+        "stateType": "VaultState",
+        "isMut": false,
+        "isSigner": false,
+        "isInit": false,
+        "isClose": false,
+        "isExecutable": false,
+        "seeds": [
+          {
+            "type": "instruction-arg",
+            "value": "b\"state\""
+          },
+          {
+            "type": "account-field",
+            "value": "signer.key().as_ref()"
+          }
+        ],
+        "constraints": [
+          {
+            "type": "seeds",
+            "seeds": [
+              {
+                "type": "instruction-arg",
+                "value": "b\"state\""
+              },
+              {
+                "type": "account-field",
+                "value": "signer.key().as_ref()"
+              }
+            ]
+          },
+          {
+            "type": "seeds",
+            "seeds": [],
+            "bump": ""
+          }
+        ]
+      },
+      "measured": {
+        "width": 200,
+        "height": 88
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "acc-37",
+      "type": "account",
+      "position": {
+        "x": -710,
+        "y": 720
+      },
+      "data": {
+        "name": "vault",
+        "accountType": "system-account",
+        "isMut": true,
+        "isSigner": false,
+        "isInit": false,
+        "isClose": false,
+        "isExecutable": false,
+        "seeds": [
+          {
+            "type": "instruction-arg",
+            "value": "b\"vault\""
+          },
+          {
+            "type": "account-field",
+            "value": "vault_state.key().as_ref()"
+          }
+        ],
+        "constraints": [
+          {
+            "type": "mut"
+          },
+          {
+            "type": "seeds",
+            "seeds": [
+              {
+                "type": "instruction-arg",
+                "value": "b\"vault\""
+              },
+              {
+                "type": "account-field",
+                "value": "vault_state.key().as_ref()"
+              }
+            ]
+          },
+          {
+            "type": "seeds",
+            "seeds": [],
+            "bump": ""
+          }
+        ]
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "logic-40",
+      "type": "logic",
+      "position": {
+        "x": -430,
+        "y": 720
+      },
+      "data": {
+        "logicType": "transfer-sol",
+        "transferFrom": "vault",
+        "transferTo": "signer",
+        "transferAmount": "amount"
+      },
+      "measured": {
+        "width": 200,
+        "height": 125
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "ix-42",
+      "type": "instruction",
+      "position": {
+        "x": -150,
+        "y": 720
+      },
+      "data": {
+        "name": "close",
+        "instructionData": [],
+        "accessControl": "none"
+      },
+      "measured": {
+        "width": 200,
+        "height": 66
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "acc-44",
+      "type": "account",
+      "position": {
+        "x": -990,
+        "y": 900
+      },
+      "data": {
+        "name": "signer",
+        "accountType": "signer",
+        "isMut": true,
+        "isSigner": true,
+        "isInit": false,
+        "isClose": false,
+        "isExecutable": false,
+        "constraints": [
+          {
+            "type": "mut"
+          }
+        ]
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "acc-46",
+      "type": "account",
+      "position": {
+        "x": -710,
+        "y": 900
+      },
+      "data": {
+        "name": "vault_state",
+        "accountType": "account",
+        "stateType": "VaultState",
+        "isMut": false,
+        "isSigner": false,
+        "isInit": false,
+        "isClose": false,
+        "isExecutable": false,
+        "seeds": [
+          {
+            "type": "instruction-arg",
+            "value": "b\"state\""
+          },
+          {
+            "type": "account-field",
+            "value": "signer.key().as_ref()"
+          }
+        ],
+        "constraints": [
+          {
+            "type": "seeds",
+            "seeds": [
+              {
+                "type": "instruction-arg",
+                "value": "b\"state\""
+              },
+              {
+                "type": "account-field",
+                "value": "signer.key().as_ref()"
+              }
+            ]
+          },
+          {
+            "type": "seeds",
+            "seeds": [],
+            "bump": ""
+          }
+        ]
+      },
+      "measured": {
+        "width": 200,
+        "height": 88
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "acc-49",
+      "type": "account",
+      "position": {
+        "x": -430,
+        "y": 900
+      },
+      "data": {
+        "name": "vault",
+        "accountType": "system-account",
+        "isMut": true,
+        "isSigner": false,
+        "isInit": false,
+        "isClose": false,
+        "isExecutable": false,
+        "seeds": [
+          {
+            "type": "instruction-arg",
+            "value": "b\"vault\""
+          },
+          {
+            "type": "account-field",
+            "value": "vault_state.key().as_ref()"
+          }
+        ],
+        "constraints": [
+          {
+            "type": "mut"
+          },
+          {
+            "type": "seeds",
+            "seeds": [
+              {
+                "type": "instruction-arg",
+                "value": "b\"vault\""
+              },
+              {
+                "type": "account-field",
+                "value": "vault_state.key().as_ref()"
+              }
+            ]
+          },
+          {
+            "type": "seeds",
+            "seeds": [],
+            "bump": ""
+          }
+        ]
+      },
+      "measured": {
+        "width": 200,
+        "height": 109
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "logic-52",
+      "type": "logic",
+      "position": {
+        "x": -150,
+        "y": 900
+      },
+      "data": {
+        "logicType": "transfer-sol",
+        "transferFrom": "vault",
+        "transferTo": "signer",
+        "transferAmount": "vault.lamports("
+      },
+      "measured": {
+        "width": 200,
+        "height": 125
+      },
+      "selected": false,
+      "dragging": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-4",
+      "source": "program-1",
+      "target": "ix-3",
+      "sourceHandle": "instruction-out",
+      "targetHandle": "instruction-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-6",
+      "source": "ix-3",
+      "target": "acc-5",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-8",
+      "source": "ix-3",
+      "target": "acc-7",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-9",
+      "source": "state-2",
+      "target": "acc-7",
+      "sourceHandle": "data-out",
+      "targetHandle": "data-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-11",
+      "source": "ix-3",
+      "target": "acc-10",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-13",
+      "source": "ix-3",
+      "target": "utility-12",
+      "sourceHandle": "account-out",
+      "targetHandle": "utility-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-15",
+      "source": "ix-3",
+      "target": "logic-14",
+      "sourceHandle": "logic-out",
+      "targetHandle": "logic-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-17",
+      "source": "logic-14",
+      "target": "logic-16",
+      "sourceHandle": "logic-out",
+      "targetHandle": "logic-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-19",
+      "source": "program-1",
+      "target": "ix-18",
+      "sourceHandle": "instruction-out",
+      "targetHandle": "instruction-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-21",
+      "source": "ix-18",
+      "target": "acc-20",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-23",
+      "source": "ix-18",
+      "target": "acc-22",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-24",
+      "source": "state-2",
+      "target": "acc-22",
+      "sourceHandle": "data-out",
+      "targetHandle": "data-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-26",
+      "source": "ix-18",
+      "target": "acc-25",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-27",
+      "source": "ix-18",
+      "target": "utility-12",
+      "sourceHandle": "account-out",
+      "targetHandle": "utility-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-29",
+      "source": "ix-18",
+      "target": "logic-28",
+      "sourceHandle": "logic-out",
+      "targetHandle": "logic-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-31",
+      "source": "program-1",
+      "target": "ix-30",
+      "sourceHandle": "instruction-out",
+      "targetHandle": "instruction-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-33",
+      "source": "ix-30",
+      "target": "acc-32",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-35",
+      "source": "ix-30",
+      "target": "acc-34",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-36",
+      "source": "state-2",
+      "target": "acc-34",
+      "sourceHandle": "data-out",
+      "targetHandle": "data-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-38",
+      "source": "ix-30",
+      "target": "acc-37",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-39",
+      "source": "ix-30",
+      "target": "utility-12",
+      "sourceHandle": "account-out",
+      "targetHandle": "utility-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-41",
+      "source": "ix-30",
+      "target": "logic-40",
+      "sourceHandle": "logic-out",
+      "targetHandle": "logic-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-43",
+      "source": "program-1",
+      "target": "ix-42",
+      "sourceHandle": "instruction-out",
+      "targetHandle": "instruction-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-45",
+      "source": "ix-42",
+      "target": "acc-44",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-47",
+      "source": "ix-42",
+      "target": "acc-46",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-48",
+      "source": "state-2",
+      "target": "acc-46",
+      "sourceHandle": "data-out",
+      "targetHandle": "data-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-50",
+      "source": "ix-42",
+      "target": "acc-49",
+      "sourceHandle": "account-out",
+      "targetHandle": "account-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-51",
+      "source": "ix-42",
+      "target": "utility-12",
+      "sourceHandle": "account-out",
+      "targetHandle": "utility-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    },
+    {
+      "id": "e-53",
+      "source": "ix-42",
+      "target": "logic-52",
+      "sourceHandle": "logic-out",
+      "targetHandle": "logic-in",
+      "type": "smoothstep",
+      "animated": true,
+      "style": {
+        "strokeWidth": 2
+      },
+      "selected": false
+    }
+  ]
+}

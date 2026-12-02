@@ -1,0 +1,6 @@
+{
+  "name": "marketplace",
+  "framework": "anchor",
+  "mode": "rust",
+  "port": 6144
+}

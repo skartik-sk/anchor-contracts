@@ -1,0 +1,6 @@
+{
+  "name": "anchor-contract",
+  "framework": "anchor",
+  "mode": "editor",
+  "port": 6139
+}

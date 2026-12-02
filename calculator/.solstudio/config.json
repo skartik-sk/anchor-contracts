@@ -1,0 +1,6 @@
+{
+  "name": "calculator",
+  "framework": "anchor",
+  "mode": "rust",
+  "port": 6139
+}
